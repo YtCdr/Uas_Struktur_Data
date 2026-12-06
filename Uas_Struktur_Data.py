@@ -86,7 +86,8 @@ def tampil_bst(node):
 graph_matkul = {
     "Bahasa Inggris": ["Bahasa Inggris"],
     "Struktur Data": ["Struktur Data"],
-    "PBO": ["Teori Pbo", "Praktikum Pbo"],
+    "Praktikum Pbo": ["Praktikum Pbo"],
+    "Teori Pbo": ["Teori Pbo"],
     "Basis Data": ["Basis Data"],
     "Pemrograman Web": ["Pemrograman Web"],
     "AI": ["AI"]
