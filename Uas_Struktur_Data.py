@@ -1,5 +1,5 @@
 from collections import deque
-# 1. [QUEUE - FIFO] Antrean Remidi (Sesuai materi kelas)
+# 1.  Queue
 class QueueNode:
     def __init__(self, data):
         self.data = data
@@ -13,27 +13,27 @@ class LinkedQueue:
     def enqueue(self, data):
         node = QueueNode(data)
         if not self.front: # Periksa apakah anterian nya kosong / none
-            self.front = node # kalau misal anteriannya kosong dia bakal nambah di depan 
-            self.rear = node # Sekaligus dibelakang  sebagai rear dan juga front 
-        else: # ketika anteriannya sudah ada 
+            self.front = node 
+            self.rear = node 
+        else: 
             self.rear.next = node 
-            self.rear = node # ketika datanya sudah ada di akan menambahkan ke rear 
+            self.rear = node 
 
     def dequeue(self):
         if not self.front:
             return None
-            data = self.front.data
-            self.front = self.front.next
+        data = self.front.data
+        self.front = self.front.next
         if not self.front: 
             self.rear = None
-            return data
+        return data
 
     def display(self):
         curr = self.front
         while curr: print(curr.data, end=" -> "); curr = curr.next
         print("None")
 
-# 2. [LINKED LIST] Riwayat Aktivitas Sistem
+# 2. Linked List Riwayat Aktivitas Sistem
 class LogNode:
     def __init__(self, data):
         self.data = data
@@ -59,7 +59,7 @@ class LinkedListLog:
             print(f"{no}. {curr.data}"); 
             curr = curr.next; no += 1
 
-# 3. [TREE - BST] Peringkat Nilai Otomatis
+# 3. Tree BST Peringkat Nilai Otomatis
 class TreeNode:
     def __init__(self, nama, nilai):
         self.nama = nama
@@ -82,7 +82,7 @@ def tampil_bst(node):
         print(f"- {node.nama:<10} : {node.nilai}")
         tampil_bst(node.left)
 
-# 4. [GRAPH - BFS] Peta Prasyarat Mata Kuliah
+# 4. Graph BFS Peta Prasyarat Mata Kuliah
 graph_matkul = {
     "Bahasa Inggris": ["Bahasa Inggris"],
     "Struktur Data": ["Struktur Data"],
@@ -103,30 +103,30 @@ def bfs(graph, start):
                 queue.append(neighbor)
     return result
 
-# DATA UTAMA (MAP, SET, STACK, QUEUE, LOG)
-mahasiswa = {  # 5. [MAP / DICTIONARY]
+
+mahasiswa = {   # Untuk Map
     "001": {"nama": "Jio", "nilai": 85},
     "002": {"nama": "Cdr", "nilai": 90},
     "003": {"nama": "Candra", "nilai": 75},
     "004": {"nama": "Fany", "nilai": 95},
     "005": {"nama": "Rio", "nilai": 80}
 }
-set_nim = set(mahasiswa.keys())  # 6. [SET]
-stack_undo = []                  # 7. [STACK - LIFO]
+set_nim = set(mahasiswa.keys())  #  Untuk Set 
+stack_undo = []                  #  Stack LIFO
 queue_remidi = LinkedQueue()
 log = LinkedListLog()
 
-# MENU UTAMA
+# Menu utama
 log.tambah("Sistem dimulai")
 while True:
     print("\n=== SISTEM NILAI MAHASISWA ===")
-    print("1. Lihat & Cari Data  ") # [MAP]
-    print("2. Tambah Data        ") # [SET, MAP, STACK]
-    print("3. Undo Tambah        ") # [STACK]
-    print("4. Antrean Remidi     ") # [QUEUE]
-    print("5. Peringkat Nilai    ") # [TREE - BST]
-    print("6. Prasyarat Matkul   ") # [GRAPH - BFS]
-    print("7. Riwayat Aktivitas  ") #[LINKED LIST]
+    print("1. Lihat & Cari Data  ") # dipakai untuk Map
+    print("2. Tambah Data        ") # dipakai untuk Set, Map
+    print("3. Undo Tambah        ") # dipakai untuk Stack
+    print("4. Antrean Remidi     ") # dipakai untuk Queue
+    print("5. Peringkat Nilai    ") # dipakai untuk Tree Bst(Binary Seacrh Tree)
+    print("6. Prasyarat Matkul   ") # dipakai untuk Graph BFS
+    print("7. Riwayat Aktivitas  ") # dipakai untuk Linked List
     print("0. Keluar")
     pilih = input("Pilih (0-7): ").strip()
 
